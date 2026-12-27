@@ -4,9 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Ring Resonator — Microwave Virtual Lab</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -349,44 +346,277 @@ summary:focus-visible{outline:2px solid var(--sky);outline-offset:2px;border-rad
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
 </style>
+<style id="mw-ui-standard">/* Microwave Virtual Lab — Electric Edge, Electric Blueprint, Smart Arrows.
+   Typography reference: approved Microstripline. */
+:root{--bg:#f4f7fa;--brand:#2459d9;--brand-dk:#1e4dc3;--ink:#172d48;--line:#dce6ef;--line2:#cfdbe9;--panel:#f5f8fb;--sans:Inter,"Segoe UI",Arial,sans-serif;--r:8px;--r-sm:7px;--shadow:0 2px 8px #263c5509}
+[hidden]{display:none!important}
+html{scroll-behavior:auto}
+body{font:13px/1.4 var(--sans);color:var(--ink);background:var(--bg)}
+button,input,select,summary{font-family:inherit}
+.labbar.electric-edge{position:relative;min-height:56px;height:auto;padding:8px max(18px,calc((100% - 1320px)/2 + 20px));gap:12px;justify-content:space-between;background:#fff;border:0;border-bottom:1px solid #dce6ee;box-shadow:0 2px 9px #263c550c;z-index:2}
+.labbar.electric-edge::before{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#143d80,#2764d7 55%,#26a7c3)}
+.labbar .brand{display:flex;align-items:center;gap:9px;min-width:0}
+.labbar .logo{display:inline-flex;align-items:center;justify-content:center;flex:0 0 36px;width:36px;height:36px;background:#142b4c;color:#fff;border-radius:9px;font-size:20px;font-weight:780;letter-spacing:-1.5px;line-height:1;padding-right:1px}
+.labbar .logo span{color:#66d7f0}
+.brand-copy{display:grid;gap:3px;min-width:0;line-height:1.15}
+.brand-copy .lab-name{font-size:11px;font-weight:600;color:#65748b;letter-spacing:.01em}
+.brand-copy h1{font-size:17px;font-weight:730;letter-spacing:-.4px;line-height:1.15;margin:0;color:#172d48}
+#mainnav{display:flex;align-items:stretch;gap:3px;margin-left:auto;min-width:0}
+#mainnav button{position:relative;display:flex;align-items:center;justify-content:center;gap:5px;color:#516178;background:none;font-size:12px;font-weight:600;line-height:1.25;padding:8px 10px;border:0;border-radius:6px;white-space:nowrap}
+#mainnav button:hover{color:#195bb1;background:#f3f7fc}
+#mainnav button.on{color:#1552aa;background:#edf4ff}
+#mainnav button.on::after{content:'';position:absolute;bottom:0;left:10px;right:10px;height:2px;border-radius:4px;background:#2367cd}
+#mainnav svg{width:15px;height:15px;flex:none}
+main{max-width:1360px;width:100%;margin:12px auto 0;padding:0 18px 12px}
+.page{padding:0 0 14px;max-width:100%}
+.concept-subnav{display:flex;gap:6px;max-width:980px;margin:0 auto 12px;padding:5px;background:white;border:1px solid var(--line);border-radius:8px}
+.concept-subnav.hide{display:none}
+.concept-subnav button{padding:8px 12px;border:0;border-radius:5px;background:transparent;color:#536782;font-size:12px;font-weight:600}
+.concept-subnav button.on{background:#edf4ff;color:#1552aa}
+.cpg{max-width:980px;font-size:14px;line-height:1.6}
+.shero h1{font-size:clamp(20px,3.4vw,26px);line-height:1.2}
+.shero p,.cc p,.cc li{font-size:14px;line-height:1.6}
+.cc h3,.sh2{font-size:15px;font-weight:650}
+.ds-grid{grid-template-columns:minmax(284px,316px) minmax(0,1fr);gap:14px;align-items:start}
+.ds-right{gap:12px}
+#params-card{display:flex;flex-direction:column;min-width:0;container-type:normal}
+.params-hd{padding:11px 13px;border-bottom:1px solid #e3eaf2;gap:7px}
+.params-hd h2{font-size:14px;font-weight:700;letter-spacing:-.02em;line-height:1.3}
+.dp-sliders{width:17px;height:15px;display:inline-grid;gap:4px;align-content:center;flex:none}
+.dp-sliders i{position:relative;height:1.5px;background:#3d64a8;border-radius:4px}
+.dp-sliders i::before{content:'';position:absolute;width:4px;height:4px;background:#3d64a8;top:-1.25px;left:4px;border-radius:50%}
+.dp-sliders i:nth-child(2)::before{left:11px}.dp-sliders i:nth-child(3)::before{left:7px}
+.params-body,.collapsed .params-body{display:block;padding:12px}
+.dp-help{font-size:10.7px;line-height:1.4;color:#60758e;margin-bottom:10px}
+.sec-t{margin:12px 0 8px;padding-top:10px;border-top:1px solid #e6ecf2;font-size:12px;font-weight:750;line-height:1.3;color:#294767;letter-spacing:0;text-transform:none}
+.sec-t::after{display:none}.dp-help+.sec-t{border-top:0;padding-top:0;margin-top:0}
+.fgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 9px}
+.fld{min-width:0}.fld.wide{grid-column:1/-1}
+.fld label{display:block;font-size:10.8px;font-weight:650;color:#40566e;line-height:1.25;margin:0 0 5px;overflow-wrap:anywhere;white-space:normal;text-transform:none;letter-spacing:0}
+.fld label sub{font-size:inherit}
+.inp{min-height:35px;height:auto;border:1px solid #cfdbe9;border-radius:7px;background:#fff;overflow:hidden}
+.inp input{padding:6px;font-family:inherit;font-size:13px;font-weight:630;color:#19384f;line-height:1.3;min-width:0;flex:1 1 0;width:100%;font-variant-numeric:tabular-nums}
+.inp:focus-within{border-color:#6497ed;box-shadow:0 0 0 3px #e6effe}
+.inp.invalid{border-color:#d67e87;background:#fffafa}
+.unit{display:grid;place-items:center;align-self:stretch;min-width:26px;padding:0 4px;font:400 10.5px var(--sans);color:#627b96;background:#f5f8fb;border-left:1px solid #e2eaf2;flex:none}
+.preset{appearance:auto;min-width:0;width:48%;max-width:150px;font-family:inherit;font-size:11px;font-weight:500;color:#40566e;background:#f5f8fb;padding:0 3px}
+.hint,.model-note,.sw-info{font-size:10.7px;line-height:1.4;color:#60758e;overflow-wrap:anywhere}
+.dpf-msg,.sw-warn{font-size:10.5px;font-weight:600;line-height:1.35;padding:0;overflow-wrap:anywhere}
+.stepper{flex:0 0 22px;width:22px;opacity:0;background:transparent;border-left:1px solid transparent;transition:opacity .15s,background .15s}
+.inp:hover .stepper,.inp:focus-within .stepper{opacity:1;background:#f1f6fc;border-left-color:#e1e9f3}
+.stepper button{min-height:16px;background:transparent;color:#4e719f}
+.stepper button+button{border-color:#e1e9f3}
+.stepper button:hover:not(:disabled){background:#dbeaff;color:#174aae}
+.stepper button:disabled{opacity:.3;background:transparent}
+.focusbtn{width:100%;margin:10px 0 0;height:34px;color:#294767;border-color:#bdcbdc;border-radius:7px;font-size:12px;font-weight:600}
+.sw-info{padding:8px 0 0}.sw-info.warn{color:#8a4b08}.sw-warn.show{padding-top:8px}
+.banner{margin-top:10px;padding:8px 9px;gap:7px;font-size:11px}
+.banner ul{font-size:11px}
+.action-dock{padding:11px 12px 10px;border-top:1px solid #dce5ee;box-shadow:0 -4px 14px #233e5210;background:#fff;border-radius:0 0 8px 8px}
+.actions{display:grid;grid-template-columns:minmax(0,1fr) 78px;gap:8px}
+.action-dock .run{width:100%;margin:0;padding:7px 8px;min-height:40px;height:auto;justify-content:center;background:#2459d9;border-radius:7px;font-size:12.5px;font-weight:750;box-shadow:0 3px 8px #2559d927}
+.action-dock .run:disabled{background:#9aa8bb;box-shadow:none}
+.action-dock .reset{border:1px solid #bdcbdc;border-radius:7px;font-size:12px;font-weight:700;color:#294767;padding:6px 8px;justify-content:center}
+.run-state{display:flex;position:relative;align-items:center;margin:7px 0 0;padding:6px 8px 6px 32px;min-height:31px;border:1px solid #cbd8e3;border-radius:6px;background:#f3f7fb;color:#35505f;font-size:10.5px;font-weight:600;line-height:1.35}
+.run-state::before{content:'';position:absolute;left:8px;top:50%;transform:translateY(-50%);width:16px;height:16px;border:1.5px solid currentColor;border-radius:50%;box-sizing:border-box}
+.run-state::after{content:'';position:absolute;left:16px;top:50%;transform:translate(-50%,-50%);width:4px;height:4px;background:currentColor;border-radius:50%}
+.run-state:not(.notrun):not(.pending):not(.invalid):not(.running){color:#1b5e44;border-color:#a9d8c1;background:#e3f4ec}
+.run-state:not(.notrun):not(.pending):not(.invalid):not(.running)::before{background:#1b5e44;border-color:#1b5e44}
+.run-state:not(.notrun):not(.pending):not(.invalid):not(.running)::after{width:9px;height:7px;background:white;border-radius:0;clip-path:polygon(0 48%,17% 27%,39% 58%,85% 0,100% 20%,39% 100%)}
+.run-state.invalid{background:#fdecea;border-color:#efb3ae;color:#9f2531}
+.cardhead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-bottom:1px solid #e3eaf2}
+.cardhead h2{font-size:14px;font-weight:650;letter-spacing:-.1px}
+.cardhead small{font-size:11px;color:#60758e}
+.mw-geo-wrap{padding:11px 13px 12px}
+.mw-geo-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.geo-tabs{display:flex;gap:3px;background:#f1f5fa;border:1px solid #dbe4f0;border-radius:8px;padding:3px;width:max-content;max-width:100%;flex-wrap:wrap}
+.geo-tabs button,#mw-reset-camera{border:0;background:transparent;color:#536782;border-radius:5px;padding:7px 11px;white-space:nowrap;font-size:11.5px;font-weight:600}
+.geo-tabs button[aria-pressed=true]{background:#2459d9;color:#fff;box-shadow:0 2px 5px #2459d92a}
+#mw-reset-camera{background:#fff;border:1px solid #d5dfeb}
+#pn-geo{display:block!important}
+#pn-geo .view{border:0;overflow:visible}
+#pn-geo .view-hd{border:0;background:none;padding:0 2px 6px;font-size:11px;font-weight:600;color:#40566e}
+#pn-geo .view-hd span{font-size:11px}
+.geo-box{height:clamp(260px,38vh,350px);border:1px solid #dbe5f0;border-radius:9px;background-color:#f5f8fc;background-image:linear-gradient(#dce5f080 1px,transparent 1px),linear-gradient(90deg,#dce5f080 1px,transparent 1px);background-size:22px 22px;overflow:hidden}
+.geo-box.is-3d{cursor:grab;touch-action:none}.geo-box.is-3d:active{cursor:grabbing}
+#pn-geo .view-ft{border:0;background:none;flex-wrap:wrap;padding:9px 2px 0;gap:6px 12px;font-size:11px}
+.camera-note{font-size:11px;line-height:1.4;color:#62768d;padding:4px 2px 0}
+.mw-result-tabs{display:flex;flex-wrap:wrap;gap:2px 14px;padding:0 12px;border-bottom:1px solid var(--line)}
+.mw-result-tabs button{position:relative;background:none;border:0;border-bottom:2px solid transparent;padding:8px 0 9px;color:#60758e;font-size:12.5px;font-weight:600;white-space:nowrap}
+.mw-result-tabs button[aria-selected=true]{color:#2459d9;border-bottom-color:#2459d9}
+.mw-result-body{padding:12px;min-width:0}
+.mw-result-view{min-width:0}
+.mw-live-note{font-size:11px;color:#60758e;line-height:1.4;margin-bottom:8px}
+.mw-result-view .sec-t{margin:8px 0}
+.tiles,.sum-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tile,.sum-grid .tile{padding:9px;border:1px solid #cfe0f0;border-radius:8px;background:#f3f8fd;min-width:0}
+.tile.hi{border-color:#afc8f5;background:#edf4ff}
+.tile .tl,.sum-grid .tl{font-size:12px;font-weight:600;color:#2f485b;text-transform:none;letter-spacing:0;min-height:0;margin:0 0 5px;line-height:1.35}
+.tile .tl sub{font-size:.8em}
+.tile .tv,.sum-grid .tv{font-family:var(--sans);font-size:21px;font-weight:650;letter-spacing:-.4px;line-height:1.35;font-variant-numeric:tabular-nums;white-space:normal;overflow-wrap:anywhere}
+.tile .tu,.sum-grid .tu{margin:0;font-size:12px;font-weight:500;color:#62768d}
+.sumcard{margin:14px 0 0;box-shadow:none;border:0}
+.sum-hd{font-size:14px;font-weight:650;padding:8px 0}
+.sum-hd svg{width:16px;height:16px}
+.sum-grid{padding:10px 0}
+.insight{margin:10px 0 0;padding:10px 12px;font-size:12px;line-height:1.5}
+.chart-row{gap:12px;grid-template-columns:1fr}
+.chartcard{padding:12px;box-shadow:none;border-color:#e3eaf2}
+.ch-hd h3{font-size:12.5px;font-weight:650}
+.cnote,.smith-cap{font:400 11.5px/1.5 var(--sans)}
+#pn-field,#pn-equiv{min-width:0}
+#pn-field .view,#pn-equiv .view{border:0}
+#pn-field .view-hd,#pn-equiv .view-hd{font-size:14px;font-weight:650;flex-wrap:wrap;padding:9px 10px}
+.infoline{font:400 11px/1.4 var(--sans);padding:0 2px}
+.foot{margin:0;padding:8px 10px;font-size:11.5px;line-height:1.5}
+#sim-block{padding:20px;font-size:13px;margin-bottom:8px}
+@media(min-width:900px) and (min-height:420px){
+ html,body{height:100%;overflow:hidden}
+ body{display:flex;flex-direction:column;height:100vh;height:100dvh;min-height:0}
+ .labbar.electric-edge{flex:0 0 auto}
+ main{flex:1 1 0;min-height:0;display:flex;flex-direction:column;overflow-y:auto}
+ #tab-design.on{display:flex;flex-direction:column;min-height:0;flex:1 0 0;height:100%;padding:0}
+ #tab-design .ds-grid{flex:1 1 0;min-height:0;align-items:stretch}
+ #params-card{min-height:0}
+ .params-hd,.action-dock{flex:0 0 auto}
+ .params-body{flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:#bbcbdf transparent}
+ .ds-right{height:100%;min-height:0;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:#bbcbdf transparent;padding:0 4px 2px 0}
+ .ds-right>*{flex:0 0 auto;min-width:0}
+}
+@media(max-width:1050px){.tiles,.sum-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:899px){.ds-grid{grid-template-columns:minmax(0,1fr);gap:12px}}
+@media(max-width:620px){
+ .labbar.electric-edge{padding:8px 11px;gap:7px;flex-wrap:wrap}
+ #mainnav{width:100%;flex:1 1 100%;margin:0}
+ #mainnav button{flex:1 1 auto;font-size:11px;padding:7px 6px;white-space:normal}
+ #mainnav svg{display:none}
+ main{padding:0 12px 18px;margin-top:10px}
+ .inp{min-height:46px}.inp input{font-size:16px}
+ .action-dock .run,.action-dock .reset{min-height:44px}
+ .tile .tv,.sum-grid .tv{font-size:19px}
+ .geo-tabs button{font-size:11px;padding:7px 8px}
+ .mw-geo-wrap,.mw-result-body{padding:9px 10px}
+ .geo-box{height:285px}
+ .mw-result-tabs{gap:0 12px}.mw-result-tabs button{min-height:40px;font-size:11px}
+ .chartcard{padding:8px}
+}
+@media(max-width:360px){.fgrid{grid-template-columns:minmax(0,1fr)}.tile .tv,.sum-grid .tv{font-size:17px}.brand-copy h1{font-size:15px}}
+@media(hover:none),(pointer:coarse){.stepper{opacity:1;background:#f1f6fc;border-left-color:#e1e9f3;flex-basis:26px;width:26px}.stepper button{min-height:23px}.inp{min-height:48px}}
+</style><style id="mw-master-refinement">/* Master reference: microstripline_ui_standardized_interactive_3d.html.
+   Corrections after the side-by-side laptop screenshots. */
+/* Explicit width fixes the shrink-to-fit behavior of the old section's
+   horizontal auto margins inside the flex main container. */
+main{width:100%;max-width:1320px;margin:12px auto 0;padding:0 20px 12px}
+#tab-design{width:100%;max-width:none;margin:0}
+#tab-design.on{align-self:stretch}
+#tab-design .ds-grid{width:100%;min-width:0}
+#tab-design .ds-right{min-width:0}
+.params-hd h2{flex:0 1 auto}
+.mw-results-badge{margin-left:auto;padding:4px 10px;border-radius:24px;background:#edf3f6;color:#456174;white-space:nowrap;font-size:10.5px;font-weight:600}
+.mw-results-badge.complete{background:#e3f4ec;color:#1b5e44}
+.mw-results-badge.pending{background:#fff4da;color:#826019}
+.params-body{padding:13px 12px 12px}
+.fgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 9px}
+.fld.wide{grid-column:1/-1}
+.fld>.preset{display:block;width:100%;max-width:none;height:30px;margin-top:5px;border:1px solid #d5dfeb;border-radius:6px;background:#f5f8fb;color:#47617b;text-align:left;text-align-last:left;padding:3px 6px;font-size:11px;font-weight:500}
+.fld label{min-height:0}
+#params-card .dp-help{line-height:1.45;margin-bottom:10px}
+#params-card .hint{margin-top:4px}
+#params-card .actions{grid-template-columns:minmax(0,1fr) 78px}
+#params-card .run{font-size:12.5px;min-height:40px;white-space:normal}
+#params-card .run-state{font-size:10.5px}
+.mw-geo-wrap{padding:11px 13px 12px}
+#pn-geo .view-hd[hidden]{display:none!important}
+.mw-geo-tools{margin:0 0 8px}
+#geo-mount{height:350px;min-width:0;background-color:#f5f8fc;background-image:linear-gradient(#dce5f080 1px,transparent 1px),linear-gradient(90deg,#dce5f080 1px,transparent 1px);background-size:22px 22px;border:1px solid #dbe5f0;border-radius:9px}
+.mw-camera-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:8px}
+.mw-camera-tools .camera-help{font-size:11px;color:#62768d}
+.mw-camera-tools .camera-buttons{display:flex;align-items:center;gap:5px;margin-left:auto}
+.mw-camera-tools button,.mw-camera-tools #mw-reset-camera{width:30px;height:29px;display:grid;place-items:center;padding:0;font-size:17px;line-height:1;border:1px solid #d5dfeb;border-radius:6px;color:#314d70;background:#fff;box-shadow:0 1px 4px #102b4510;cursor:pointer}
+.mw-camera-tools button:hover:not(:disabled){background:#e9f1fe}
+.mw-camera-tools button:disabled{opacity:.4;cursor:not-allowed}
+.mw-camera-tools button:focus-visible,.geo-box.is-3d:focus-visible{outline:2px solid #63a4ff;outline-offset:2px}
+.mw-geocap{display:flex;flex-wrap:wrap;gap:4px 10px;color:#40566e;font-size:11px;margin:9px 2px 4px;line-height:1.4}
+#pn-geo .view-ft{padding-top:6px}
+#mw-camera-note{padding-top:4px}
+.mw-summary{min-width:0;display:grid;gap:8px}
+.mw-live-note{margin:0;padding:0 2px;color:#60758e;font-size:11px}
+.mw-summary .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mw-summary .tile{padding:10px 12px;min-height:88px;background:#f3f8fd;border:1px solid #cfe0f0;border-radius:8px}
+.mw-summary .tile .tl{font-size:12px;font-weight:600;line-height:1.35}
+.mw-summary .tile .tv{font-size:21px;font-weight:650;letter-spacing:-.4px}
+.mw-summary .tile .tu{font-size:12px;font-weight:500}
+.mw-secondary{background:#fff;border:1px solid #dce6ef;border-radius:8px;min-width:0}
+.mw-secondary summary{padding:10px 12px;cursor:pointer;font-size:12.5px;font-weight:600;color:#294767}
+.mw-secondary[open]{padding-bottom:10px}
+.mw-secondary[open]>summary{border-bottom:1px solid #e3eaf2;margin-bottom:10px}
+.mw-secondary>.tiles,.mw-secondary>.sumcard{margin:0 12px}
+.mw-secondary>.tiles .tile{min-height:66px}
+.mw-secondary>.tiles .tile .tl,.mw-secondary .sum-grid .tile .tl{font-size:11px}
+.mw-secondary>.tiles .tile .tv,.mw-secondary .sum-grid .tile .tv{font-size:14px;letter-spacing:0}
+.mw-secondary>.insight{margin:8px 12px 0}
+.mw-secondary .sum-hd{display:none}
+.mw-secondary .sum-grid{padding:0;grid-template-columns:repeat(3,minmax(0,1fr))}
+.mw-secondary .sum-grid .tile{min-height:68px}
+@media(min-width:1280px) and (min-height:420px){.mw-summary .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:620px){main{padding:0 12px 18px;margin-top:10px}#geo-mount{height:285px}.mw-summary .tile .tv{font-size:19px}.mw-secondary .sum-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mw-results-badge{font-size:10px;padding:4px 7px}}
+@media(max-width:360px){.mw-summary .tile .tv{font-size:17px}.fgrid{grid-template-columns:1fr}}
+@media(max-width:480px),(pointer:coarse){.mw-camera-tools button,.mw-camera-tools #mw-reset-camera{width:44px;height:44px}}
+</style><style id="mw-icon-standard">
+/* Microwave Virtual Lab — shared icon specification v1.0.
+   Exact nav artwork from approved Microstripline; identical layout in all experiments. */
+svg[data-mw-nav-icon] {
+  display: block !important;
+  width: 15px !important;
+  height: 15px !important;
+  flex: 0 0 15px !important;
+  align-self: center;
+  vertical-align: middle;
+  color: inherit;
+}
+svg[data-mw-dp-icon] {
+  display: block !important;
+  width: 17px !important;
+  height: 15px !important;
+  flex: 0 0 17px !important;
+  align-self: center;
+  vertical-align: middle;
+  color: #3d64a8 !important;
+}
+@media (max-width: 620px) {
+  svg[data-mw-nav-icon] { display: none !important; }
+}
+</style>
 </head>
 <body>
 
 
 
-<div class="labbar">
-  <div class="lab-brand"><span class="mw">µW</span><span>Microwave Virtual Lab</span></div>
-  <nav class="lab-nav" aria-label="Experiments">
-    <button class="on" id="nav-ring" onclick="goTab('design')">Ring Resonator</button>
-    <button id="st-why50" onclick="goTab('why50')">Why 50 Ω?</button>
+<header class="labbar electric-edge"><div class="brand"><div class="logo" aria-hidden="true">µ<span>W</span></div><div class="brand-copy"><span class="lab-name">Microwave Virtual Lab</span><h1>Ring Resonator</h1></div></div><nav id="mainnav" aria-label="Experiment sections"><button id="st-concept" type="button" onclick="goTab('concept')"><svg class="nav-icon mw-nav-icon" data-mw-nav-icon="concept" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-3-2.5-6-2.5-9-1v15c3-1.5 6-1.5 9 1 3-2.5 6-2.5 9-1V5c-3-1.5-6-1.5-9 1v15"/></svg>Concept</button>
+  <button id="st-why50" type="button" onclick="goTab('why50')"><svg class="nav-icon mw-nav-icon" data-mw-nav-icon="why50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l3-8 5 16 3-8h5"/></svg>Why 50 Ω?</button>
+  <button id="st-design" type="button" onclick="goTab('design')" class="on"><svg class="nav-icon mw-nav-icon" data-mw-nav-icon="design" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/><circle cx="8" cy="6" r="2" fill="white"/><circle cx="16" cy="12" r="2" fill="white"/><circle cx="10" cy="18" r="2" fill="white"/></svg>Design and Simulation</button>
+</nav><button class="on" id="nav-ring" onclick="goTab('design')" hidden="">Ring Resonator</button>
+    </header><main>
+<nav class="concept-subnav hide" id="tabbar" aria-label="Concept views">
+  <button type="button" id="mw-concept-overview" onclick="goTab('concept')">Concept overview</button><button id="st-formula" onclick="goTab('formula')">Formulas</button>
   </nav>
-</div>
-<nav class="tabbar" id="tabbar" aria-label="Sections">
-  <button id="st-concept" class="on" onclick="goTab('concept')"><span class="n">1</span>Concept</button>
-  <button id="st-formula" onclick="goTab('formula')"><span class="n">2</span>Formulas</button>
-  <button id="st-design" onclick="goTab('design')"><span class="n">3</span>Design &amp; Simulation</button>
-</nav>
 
-<main>
-<section class="page on" id="tab-concept"><div class="cpg" id="concept-body"></div></section>
+<section class="page" id="tab-concept"><div class="cpg" id="concept-body"></div></section>
 <section class="page" id="tab-formula"><div class="cpg" id="formula-body"></div></section>
 
 <!-- ============ DESIGN & SIMULATION ============ -->
-<section class="page" id="tab-design">
+<section class="page on" id="tab-design">
 <div class="ds-grid">
 
   <!-- LEFT: DESIGN PARAMETERS -->
   <aside class="card" id="params-card">
     <div class="params-hd">
-      <svg class="gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
-      <h2>Design<br>Parameters</h2>
-      <div class="sub">type values — tiles update live; press Run for the graphs</div>
-      <button class="reset" onclick="resetParams()" aria-label="Reset design parameters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Reset</button>
-      <button class="collapse" id="collapse-btn" onclick="toggleParams()" aria-label="Collapse parameters" aria-expanded="true">▼</button>
-    </div>
+      <svg class="mw-dp-icon" data-mw-dp-icon="design-parameters" viewBox="0 0 17 15" fill="none" aria-hidden="true" focusable="false"><path d="M0.75 2H16.25M0.75 7.5H16.25M0.75 13H16.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="6" cy="2" r="2" fill="currentColor"/><circle cx="13" cy="7.5" r="2" fill="currentColor"/><circle cx="8" cy="13" r="2" fill="currentColor"/></svg><h2>Design Parameters</h2><button class="collapse" id="collapse-btn" onclick="toggleParams()" aria-label="Collapse parameters" aria-expanded="true" hidden="">▼</button>
+    <span class="mw-results-badge" id="mw-results-badge">No results yet</span></div>
     <div class="params-body">
 
-      <div class="sec-t"><span class="num">1</span>Input parameters</div>
+      <div class="dp-help">Use the step arrows or ↑/↓ keys to adjust values. Analytical values update live; press Run to generate graphs.</div>
+      <div class="sec-t">Ring geometry</div>
       <div class="fgrid">
         <div class="fld"><label for="dp-Rr">Ring radius R</label>
           <div class="inp" id="row-dp-Rr"><input type="number" id="dp-Rr" value="10.91" min="1" max="50" step="0.1" inputmode="decimal" oninput="scheduleUpdate()"><span class="unit">mm</span></div>
@@ -394,30 +624,62 @@ summary:focus-visible{outline:2px solid var(--sky);outline-offset:2px;border-rad
         <div class="fld"><label for="dp-W">Strip width W</label>
           <div class="inp" id="row-dp-W"><input type="number" id="dp-W" value="3" min="0.1" max="20" step="0.1" inputmode="decimal" oninput="scheduleUpdate()"><span class="unit">mm</span></div>
           <div class="dpf-msg" id="msg-dp-W"></div><div class="hint">Sets Z₀ via H-J formula</div></div>
-        <div class="fld"><label for="dp-h">Substrate height h</label>
-          <div class="inp" id="row-dp-h"><input type="number" id="dp-h" value="1.6" min="0.1" max="5" step="0.1" inputmode="decimal" oninput="scheduleUpdate()"><span class="unit">mm</span></div>
-          <div class="dpf-msg" id="msg-dp-h"></div><div class="hint">Standard PCB: 1.6 mm</div></div>
-        <div class="fld"><label for="dp-er">Permittivity ε<sub>r</sub></label>
+        </div>
+
+      <div class="sec-t">Substrate &amp; material</div><div class="fgrid"><div class="fld"><label for="dp-er">Permittivity ε<sub>r</sub></label>
           <div class="inp" id="row-dp-er"><input type="number" id="dp-er" value="4.4" min="1" max="20" step="0.1" inputmode="decimal" oninput="scheduleUpdate()">
-            <select class="preset" title="Material presets" aria-label="Permittivity presets" onchange="applyPreset(this,'dp-er')"><option value="">–</option><option value="4.4">FR4 · 4.4</option><option value="3.55">Rogers RO4003C · 3.55</option><option value="2.2">RT/duroid 5880 · 2.2</option><option value="9.8">Alumina · 9.8</option><option value="10.2">Rogers RO3010 · 10.2</option></select></div>
-          <div class="dpf-msg" id="msg-dp-er"></div><div class="hint">FR4: 4.4 | Rogers: 3.55 · higher ε<sub>r</sub> → lower f</div></div>
+            </div>
+          <select class="preset" title="Material presets" aria-label="Permittivity presets" onchange="applyPreset(this,'dp-er')"><option value="">Preset…</option><option value="4.4">FR4 · 4.4</option><option value="3.55">Rogers RO4003C · 3.55</option><option value="2.2">RT/duroid 5880 · 2.2</option><option value="9.8">Alumina · 9.8</option><option value="10.2">Rogers RO3010 · 10.2</option></select><div class="dpf-msg" id="msg-dp-er"></div><div class="hint">FR4: 4.4 | Rogers: 3.55 · higher ε<sub>r</sub> → lower f</div></div>
         <div class="fld"><label for="dp-tand">Loss tangent tanδ</label>
           <div class="inp" id="row-dp-tand"><input type="number" id="dp-tand" value="0.02" min="0" max="0.1" step="0.001" inputmode="decimal" oninput="scheduleUpdate()">
-            <select class="preset" title="Material presets" aria-label="Loss tangent presets" onchange="applyPreset(this,'dp-tand')"><option value="">–</option><option value="0.02">FR4 · 0.02</option><option value="0.0027">Rogers RO4003C · 0.0027</option><option value="0.0009">RT/duroid 5880 · 0.0009</option><option value="0.0001">Alumina · 0.0001</option></select></div>
-          <div class="dpf-msg" id="msg-dp-tand"></div><div class="hint">FR4: 0.02 | Rogers: 0.0027</div></div>
-        <div class="fld"><label for="dp-gr">Coupling gap g</label>
+            </div>
+          <select class="preset" title="Material presets" aria-label="Loss tangent presets" onchange="applyPreset(this,'dp-tand')"><option value="">Preset…</option><option value="0.02">FR4 · 0.02</option><option value="0.0027">Rogers RO4003C · 0.0027</option><option value="0.0009">RT/duroid 5880 · 0.0009</option><option value="0.0001">Alumina · 0.0001</option></select><div class="dpf-msg" id="msg-dp-tand"></div><div class="hint">FR4: 0.02 | Rogers: 0.0027</div></div>
+        <div class="fld wide"><label for="dp-h">Substrate height h</label>
+          <div class="inp" id="row-dp-h"><input type="number" id="dp-h" value="1.6" min="0.1" max="5" step="0.1" inputmode="decimal" oninput="scheduleUpdate()"><span class="unit">mm</span></div>
+          <div class="dpf-msg" id="msg-dp-h"></div><div class="hint">Standard PCB: 1.6 mm</div></div>
+        </div><div class="sec-t">Feed &amp; coupling</div><div class="fgrid"><div class="fld"><label for="dp-gr">Coupling gap g</label>
           <div class="inp" id="row-dp-gr"><input type="number" id="dp-gr" value="0.3" min="0.05" max="3" step="0.05" inputmode="decimal" oninput="scheduleUpdate()"><span class="unit">mm</span></div>
           <div class="dpf-msg" id="msg-dp-gr"></div><div class="hint">Smaller = stronger coupling (lower Q<sub>ext</sub>, wider BW)</div></div>
         <div class="fld"><label for="dp-Wf">Feed line width W<sub>f</sub></label>
           <div class="inp" id="row-dp-Wf"><input type="number" id="dp-Wf" value="3" min="0.1" max="20" step="0.1" inputmode="decimal" oninput="scheduleUpdate()"><span class="unit">mm</span></div>
           <div class="dpf-msg" id="msg-dp-Wf"></div><div class="hint">Normally matched to 50Ω</div></div>
-        <div class="fld"><label for="dp-Lf">Feed line length L<sub>f</sub></label>
+        <div class="fld wide"><label for="dp-Lf">Feed line length L<sub>f</sub></label>
           <div class="inp" id="row-dp-Lf"><input type="number" id="dp-Lf" value="10" min="0" max="30" step="0.5" inputmode="decimal" oninput="scheduleUpdate()"><span class="unit">mm</span></div>
           <div class="dpf-msg" id="msg-dp-Lf"></div><div class="hint">Port to gap distance</div></div>
+      </div><div class="sec-t">Frequency sweep</div><div class="fgrid sweep-grid"><div class="fld"><label for="fs1">Start frequency</label><div class="inp" id="row-fs1"><input type="number" id="fs1" value="0.5" step="0.1" min="0.01" max="50" oninput="onSweepInput()" aria-label="Start frequency in GHz"><span class="unit">GHz</span></div></div>
+        <div class="fld"><label for="fs2">Stop frequency</label><div class="inp" id="row-fs2"><input type="number" id="fs2" value="6" step="0.1" min="0.02" max="100" oninput="onSweepInput()" aria-label="Stop frequency in GHz"><span class="unit">GHz</span></div></div>
+        <div class="fld wide"><label for="fpts">Sweep points</label><div class="inp" id="row-fpts"><input type="number" id="fpts" value="201" step="50" min="51" max="2001" oninput="onSweepInput()" aria-label="Number of points"></div></div>
+        </div><button type="button" class="focusbtn" id="btn-focus" onclick="focusOnResonance()" title="Set the sweep to f_res ± 5 bandwidths with at least 20 points per bandwidth, then press Run">Focus on Resonance</button>
+        <div class="sw-warn" id="sw-warn" role="alert"></div>
+      <div class="sw-info" id="sw-info" aria-live="polite"></div>
+      <div class="banner ok" id="valid-banner" role="status" aria-live="polite"><span class="bic">✓</span><span>All parameters are within valid range.</span></div>
+      <div class="banner warn" id="model-banner" style="display:none"></div>
+      <div class="model-note">Coupling (C<sub>gap</sub>, Q<sub>ext</sub>) is an analytical estimate from a published microstrip-gap model applied to a ring; it has not been validated by full-wave EM or measurement. S-parameter magnitudes are referenced to R<sub>0</sub> = 50 Ω.</div>
+    </div>
+  <div class="action-dock"><div class="actions"><button class="run" id="btn-run" onclick="handleRun()"><svg viewbox="0 0 14 14" fill="currentColor" id="run-ic"><path d="M2 1l11 6-11 6z"></path></svg><span id="run-label">Run Simulation</span></button>
+      <button class="reset" onclick="resetParams()" aria-label="Reset design parameters">Reset</button>
+      </div><div class="run-state" id="run-state" role="status" aria-live="polite"></div>
+      </div></aside>
+
+  <!-- RIGHT -->
+  <div class="ds-right">
+    <section class="card mw-geometry"><div class="cardhead"><h2>Geometry preview</h2><small>Illustrative schematic</small></div><div class="mw-geo-wrap"><div class="mw-geo-tools"><div class="geo-tabs" role="group" aria-label="Geometry view"><button type="button" data-mw-view="3d" aria-pressed="false">3D View</button><button type="button" data-mw-view="top" aria-pressed="true">Top View</button><button type="button" data-mw-view="cross" aria-pressed="false">Cross-section</button></div></div><div class="pn on" id="pn-geo">
+          <div class="view">
+            <div class="view-hd" id="mw-view-label" hidden="">Top View<span> · Live parameter update</span></div>
+            <div class="geo-box" id="geo-mount"><canvas id="res-geo-cvs"></canvas></div>
+            <div class="mw-camera-tools" id="mw-camera-tools"><span class="camera-help" id="mw-camera-help">Drag or use arrow keys to rotate</span><div class="camera-buttons"><button id="mw-zoom-out" type="button" aria-label="Zoom out" title="Zoom out">−</button><button id="mw-zoom-in" type="button" aria-label="Zoom in" title="Zoom in">+</button><button type="button" id="mw-reset-camera" hidden aria-label="Reset 3D rotation" title="Reset view">↺</button></div></div><div class="mw-geocap" id="mw-geocap" aria-live="polite"></div><div class="view-ft"><span><i style="background:#d9a04b"></i>Copper</span><span><i style="background:#cde8e6;border:1px solid #619fa4"></i>Substrate</span><span><i style="background:#fbe3e2;border:1px dashed #d6342f"></i>Coupling gap</span><span id="mw-ground-key" hidden><i style="background:#aa8454"></i>Ground plane</span></div>
+          </div>
+        </div>
+        <p class="camera-note" id="mw-camera-note">Geometry is illustrative, not to scale.</p></div></section><div id="mw-result-overview" class="mw-summary"><div class="mw-live-note">Live analytical values · run the simulation to generate the sweep and results summary.</div><div class="tiles" id="perf-tiles">
+        <div class="tile"><div class="tl" title="Resonance including the loading of the coupling gaps (analytical model)">f<sub>res</sub> (coupled)</div><div class="tv" id="p-fres">—</div><div class="tu">GHz</div></div>
+        <div class="tile"><div class="tl">Q<sub>u</sub> (unloaded)</div><div class="tv" id="p-qu">—</div><div class="tu"></div></div>
+        <div class="tile"><div class="tl">Q<sub>ext</sub> (gap)</div><div class="tv" id="p-qe">—</div><div class="tu"></div></div>
+        <div class="tile"><div class="tl">Q<sub>L</sub> (loaded)</div><div class="tv" id="p-ql">—</div><div class="tu"></div></div>
+        <div class="tile"><div class="tl">BW −3dB</div><div class="tv" id="p-bw">—</div><div class="tu">MHz</div></div>
+        <div class="tile"><div class="tl" title="Insertion loss = −|S21| in dB at f_res (a positive number)">Insertion loss at f<sub>res</sub></div><div class="tv" id="p-il">—</div><div class="tu">dB</div></div>
       </div>
 
-      <div class="sec-t"><span class="num">2</span>Calculated parameters</div>
-      <div class="tiles" id="calc-tiles">
+      <details class="mw-secondary"><summary>Additional live parameters</summary><div class="tiles" id="calc-tiles">
         <div class="tile hi"><div class="tl" title="Ideal (unperturbed) ring resonance, 2πR = λg; ignores the coupling gaps">f<sub>1</sub> ideal (from R)</div><div class="tv" id="c-f0">—</div><div class="tu">GHz</div></div>
         <div class="tile hi"><div class="tl">Z<sub>0</sub> resonator</div><div class="tv" id="c-z0">—</div><div class="tu">Ω</div></div>
         <div class="tile"><div class="tl">ε<sub>r,eff</sub></div><div class="tv" id="c-er">—</div><div class="tu"></div></div>
@@ -428,52 +690,51 @@ summary:focus-visible{outline:2px solid var(--sky);outline-offset:2px;border-rad
         <div class="tile"><div class="tl">Z<sub>feed</sub></div><div class="tv" id="c-zf">—</div><div class="tu">Ω</div></div>
       </div>
 
-      <div class="sec-t"><span class="num">3</span>Performance</div>
-      <div class="tiles" id="perf-tiles">
-        <div class="tile"><div class="tl" title="Resonance including the loading of the coupling gaps (analytical model)">f<sub>res</sub> (coupled)</div><div class="tv" id="p-fres">—</div><div class="tu">GHz</div></div>
-        <div class="tile"><div class="tl">Q<sub>u</sub> (unloaded)</div><div class="tv" id="p-qu">—</div><div class="tu"></div></div>
-        <div class="tile"><div class="tl">Q<sub>ext</sub> (gap)</div><div class="tv" id="p-qe">—</div><div class="tu"></div></div>
-        <div class="tile"><div class="tl">Q<sub>L</sub> (loaded)</div><div class="tv" id="p-ql">—</div><div class="tu"></div></div>
-        <div class="tile"><div class="tl">BW −3dB</div><div class="tv" id="p-bw">—</div><div class="tu">MHz</div></div>
-        <div class="tile"><div class="tl" title="Insertion loss = −|S21| in dB at f_res (a positive number)">Insertion loss at f<sub>res</sub></div><div class="tv" id="p-il">—</div><div class="tu">dB</div></div>
-      </div>
+      </details><details class="mw-secondary" id="mw-run-summary"><summary>Run results summary</summary><div class="card sumcard">
+  <div class="sum-hd"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"></rect><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h4"></path></svg>Results Summary</div>
+  <div class="sum-grid">
+    <div class="tile"><div class="tl" title="Ideal ring resonance, ignores the coupling gaps">f<sub>1</sub> (ideal)</div><div class="tv c-gold" id="s-f0">—</div><div class="tu">GHz</div></div>
+    <div class="tile"><div class="tl" title="Resonance including the gap loading (analytical model)">f<sub>res</sub> (coupled)</div><div class="tv c-gold" id="s-fres">—</div><div class="tu">GHz</div></div>
+    <div class="tile"><div class="tl">Q<sub>u</sub></div><div class="tv c-green" id="s-qu">—</div><div class="tu"></div></div>
+    <div class="tile"><div class="tl">Q<sub>ext</sub> (gap)</div><div class="tv c-teal" id="s-qe">—</div><div class="tu"></div></div>
+    <div class="tile"><div class="tl">Q<sub>L</sub></div><div class="tv c-teal" id="s-ql">—</div><div class="tu"></div></div>
+    <div class="tile"><div class="tl">BW −3dB</div><div class="tv c-blue" id="s-bw">—</div><div class="tu">MHz</div></div>
+    <div class="tile"><div class="tl" title="Insertion loss = −|S21| in dB at f_res (positive)">Insertion loss</div><div class="tv c-red" id="s-il">—</div><div class="tu">dB</div></div>
+    <div class="tile"><div class="tl">C<sub>gap</sub></div><div class="tv c-purple" id="s-cg">—</div><div class="tu">fF</div></div>
+    <div class="tile"><div class="tl">L<sub>eq</sub></div><div class="tv c-purple" id="s-leq">—</div><div class="tu">nH</div></div>
+    <div class="tile"><div class="tl">C<sub>eq</sub></div><div class="tv c-purple" id="s-ceq">—</div><div class="tu">pF</div></div>
+    <div class="tile"><div class="tl">R<sub>p</sub> (parallel)</div><div class="tv c-purple" id="s-req">—</div><div class="tu">kΩ</div></div>
+    <div class="tile"><div class="tl">Circumference</div><div class="tv c-green" id="s-circ">—</div><div class="tu">mm</div></div>
+  </div>
+</div>
 
-      <div class="banner ok" id="valid-banner" role="status" aria-live="polite"><span class="bic">✓</span><span>All parameters are within valid range.</span></div>
-      <div class="banner warn" id="model-banner" style="display:none"></div>
-      <div class="model-note">Coupling (C<sub>gap</sub>, Q<sub>ext</sub>) is an analytical estimate from a published microstrip-gap model applied to a ring; it has not been validated by full-wave EM or measurement. S-parameter magnitudes are referenced to R<sub>0</sub> = 50 Ω.</div>
+<div class="insight"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"></path></svg><div id="insight-text"></div></div>
+</details></div><section class="card mw-results"><div class="cardhead"><h2>Results &amp; analysis</h2></div><div class="mw-result-tabs" role="tablist" aria-label="Results and analysis"><button type="button" onclick="mwShowResult('sparams')" id="mw-tab-sparams" role="tab" aria-selected="true" data-result="sparams" aria-controls="mw-result-sparams" class="on">S-parameters</button><button type="button" onclick="mwShowResult('smith')" id="mw-tab-smith" role="tab" aria-selected="false" data-result="smith" aria-controls="mw-result-smith">Smith Chart</button><button type="button" onclick="mwShowResult('delay')" id="mw-tab-delay" role="tab" aria-selected="false" data-result="delay" aria-controls="mw-result-delay">Group Delay</button><button type="button" onclick="mwShowResult('standing')" id="mw-tab-standing" role="tab" aria-selected="false" data-result="standing" aria-controls="mw-result-standing">Standing Waves</button><button id="stab-field" role="tab" onclick="mwShowResult('field')" aria-selected="false" data-result="field" aria-controls="mw-result-field">Field Distribution</button>
+        <button id="stab-equiv" role="tab" onclick="mwShowResult('equiv')" aria-selected="false" data-result="equiv" aria-controls="mw-result-equiv">Equivalent Circuit</button>
+        </div><div class="mw-result-body"><div class="sim-block" id="sim-block" role="alert" style="display:none">Design parameters are invalid, so this panel is unavailable. Correct the highlighted inputs to continue.</div>
+        <div class="mw-result-view" id="mw-result-sparams" role="tabpanel" aria-labelledby="mw-tab-sparams"><div class="chart-row">
+      <div class="card chartcard">
+        <div class="ch-hd"><h3>S<sub>21</sub> / S<sub>11</sub> Magnitude</h3>
+          <div class="seg" role="group" aria-label="Magnitude view"><button class="on" id="seg-db" onclick="switchMag('db')">dB</button><button id="seg-vswr" onclick="switchMag('vswr')">VSWR</button></div></div>
+        <div class="cbox" id="box-mag"><canvas id="ch-s11"></canvas></div>
+        <div class="cbox" id="box-vswr" style="display:none"><canvas id="ch-vswr"></canvas></div>
+        <div class="cnote" id="mag-note"></div>
+        <div class="cnote" id="vswr-note" style="display:none">Y-axis capped at VSWR = 20 for readability; hover for exact values.</div>
+      </div>
+      <div class="card chartcard">
+        <div class="ch-hd"><h3>S<sub>11</sub> Phase (°)</h3></div>
+        <div class="cbox"><canvas id="ch-phase"></canvas></div>
+        <div class="cnote">Relative phase at the resonator plane — not the 50 Ω port-plane phase.</div>
+      </div>
     </div>
-  </aside>
-
-  <!-- RIGHT -->
-  <div class="ds-right">
-    <div class="card">
-      <div class="sim-hd">
-        <h2>Simulation</h2>
-        <div class="sf"><small>f</small> start <div class="inp" id="row-fs1"><input type="number" id="fs1" value="0.5" step="0.1" min="0.01" max="50" oninput="onSweepInput()" aria-label="Start frequency in GHz"></div><span class="u2">GHz</span></div>
-        <div class="sf"><small>f</small> stop <div class="inp" id="row-fs2"><input type="number" id="fs2" value="6" step="0.1" min="0.02" max="100" oninput="onSweepInput()" aria-label="Stop frequency in GHz"></div><span class="u2">GHz</span></div>
-        <div class="sf pts">Points <div class="inp" id="row-fpts"><input type="number" id="fpts" value="201" step="50" min="51" max="2001" oninput="onSweepInput()" aria-label="Number of points"></div></div>
-        <button type="button" class="focusbtn" id="btn-focus" onclick="focusOnResonance()" title="Set the sweep to f_res ± 5 bandwidths with at least 20 points per bandwidth, then press Run">Focus on Resonance</button>
-        <button class="run" id="btn-run" onclick="handleRun()"><svg viewBox="0 0 14 14" fill="currentColor" id="run-ic"><path d="M2 1l11 6-11 6z"/></svg><span id="run-label">Run S-Parameters</span></button>
-      </div>
-      <div class="sw-warn" id="sw-warn" role="alert"></div>
-      <div class="sw-info" id="sw-info" aria-live="polite"></div>
-      <div class="run-state" id="run-state" role="status" aria-live="polite"></div>
-      <div class="stabs" role="tablist">
-        <button class="on" id="stab-geo" role="tab" onclick="switchSim('geo')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 20V4l16 16z"/><path d="M8 20v-3M12 20v-5M4 12h3M4 8h2"/></svg>Live Geometry</button>
-        <button id="stab-field" role="tab" onclick="switchSim('field')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 12c2.5-6 4.5-6 7 0s4.5 6 7 0 4-6 6 0"/></svg>Field Distribution</button>
-        <button id="stab-equiv" role="tab" onclick="switchSim('equiv')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h3l2-5 3 10 3-10 2 5h5"/></svg>Equivalent Circuit</button>
-        <span class="status" id="sim-status" aria-live="polite">Live</span>
-      </div>
-      <div class="spanels">
-        <div class="sim-block" id="sim-block" role="alert" style="display:none">Design parameters are invalid, so this panel is unavailable. Correct the highlighted inputs to continue.</div>
-        <div class="pn on" id="pn-geo">
-          <div class="view">
-            <div class="view-hd">Top View <span>· Live parameter update</span></div>
-            <div class="geo-box" id="geo-mount"><canvas id="res-geo-cvs"></canvas></div>
-            <div class="view-ft"><span><i style="background:#e2a03a"></i>Copper</span><span><i style="background:#dbe7f7;border:1px solid #bcd0ea"></i>Substrate</span><span><i style="background:#fbe3e2;border:1px dashed #d6342f"></i>Coupling gap</span></div>
-          </div>
-        </div>
-        <div class="pn" id="pn-field">
+  </div><div class="mw-result-view" id="mw-result-smith" hidden="" role="tabpanel" aria-labelledby="mw-tab-smith"><div class="card chartcard"><div class="ch-hd"><h3>Smith Chart</h3></div>
+    <div class="smith-box" id="smith-box"><canvas id="smith-cvs"></canvas></div>
+    <div class="smith-cap">● Γ at f_res (blue) — Γ(f) locus (purple)<br>referenced to the resonator plane, not the 50 Ω port plane</div></div>
+  </div><div class="mw-result-view" id="mw-result-delay" hidden="" role="tabpanel" aria-labelledby="mw-tab-delay"><div class="card chartcard"><div class="ch-hd"><h3>Group Delay (ns) <span style="font-weight:400;font-size:12px;color:var(--muted)">(of S<sub>21</sub>)</span></h3></div>
+    <div class="cbox sm"><canvas id="ch-gd"></canvas></div></div>
+  </div><div class="mw-result-view" id="mw-result-standing" hidden="" role="tabpanel" aria-labelledby="mw-tab-standing"><div class="card chartcard"><div class="ch-hd"><h3>|V(z)| Standing Wave at resonance <span style="font-weight:400;font-size:12px;color:var(--muted)">(n = 1, z measured from Port 1)</span></h3></div>
+    <div class="cbox sm"><canvas id="ch-sw"></canvas></div></div>
+</div><div class="mw-result-view" id="mw-result-field" hidden="" role="tabpanel" aria-labelledby="stab-field"><div class="pn" id="pn-field">
           <div class="view">
             <div class="view-hd">Field Distribution <span>· move the frequency slider, then press Play to watch one RF cycle</span></div>
             <div class="fd-wrap">
@@ -486,7 +747,7 @@ summary:focus-visible{outline:2px solid var(--sky);outline-offset:2px;border-rad
               </div>
               <div class="fd-fsl">
                 <div class="fd-fsl-row"><span id="fd-fmin">—</span><div class="fd-rngbox"><input type="range" id="fdrng" min="0" max="1000" step="1" value="500" aria-label="Operating frequency around the resonant frequency"></div><span id="fd-fmax">—</span></div>
-                <div class="fd-fsl-row fd-fsl-lbl"><span>below f<sub>res</sub></span><div class="fd-fsl-mid">centre = f<sub>res</sub> &nbsp;·&nbsp; shaded band = half-power bandwidth</div><span>above f<sub>res</sub></span></div>
+                <div class="fd-fsl-row fd-fsl-lbl"><span>below f<sub>res</sub></span><div class="fd-fsl-mid">centre = f<sub>res</sub>  ·  shaded band = half-power bandwidth</div><span>above f<sub>res</sub></span></div>
                 <div class="fd-presets" id="fd-presets"></div>
               </div>
               <div class="fd-stage">
@@ -535,68 +796,33 @@ summary:focus-visible{outline:2px solid var(--sky);outline-offset:2px;border-rad
             </div>
           </div>
         </div>
-        <div class="pn" id="pn-equiv">
+        </div><div class="mw-result-view" id="mw-result-equiv" hidden="" role="tabpanel" aria-labelledby="stab-equiv"><div class="pn" id="pn-equiv">
           <div class="view">
             <div class="view-hd" id="equiv-title">Equivalent Circuit</div>
             <div class="eq-body">
-              <svg id="equiv-svg" viewBox="0 0 640 300" role="img" aria-label="Equivalent circuit: two series coupling capacitors and a parallel RLC resonator tank to ground"></svg>
+              <svg id="equiv-svg" viewbox="0 0 640 300" role="img" aria-label="Equivalent circuit: two series coupling capacitors and a parallel RLC resonator tank to ground"></svg>
               <div id="equiv-vals"></div>
             </div>
           </div>
         </div>
+      </div></div></section><div class="card" hidden="">
+      <div class="sim-hd">
+        <h2>Simulation</h2>
+        </div>
+      <div class="stabs" role="tablist">
+        <button class="on" id="stab-geo" role="tab" onclick="switchSim('geo')" hidden=""><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 20V4l16 16z"></path><path d="M8 20v-3M12 20v-5M4 12h3M4 8h2"></path></svg>Live Geometry</button>
+        <span class="status" id="sim-status" aria-live="polite">Live</span>
       </div>
+      <div class="spanels">
+        </div>
     </div>
 
     <div class="infoline" id="infoline"></div>
 
-    <div class="chart-row">
-      <div class="card chartcard">
-        <div class="ch-hd"><h3>S<sub>21</sub> / S<sub>11</sub> Magnitude</h3>
-          <div class="seg" role="group" aria-label="Magnitude view"><button class="on" id="seg-db" onclick="switchMag('db')">dB</button><button id="seg-vswr" onclick="switchMag('vswr')">VSWR</button></div></div>
-        <div class="cbox" id="box-mag"><canvas id="ch-s11"></canvas></div>
-        <div class="cbox" id="box-vswr" style="display:none"><canvas id="ch-vswr"></canvas></div>
-        <div class="cnote" id="mag-note"></div>
-        <div class="cnote" id="vswr-note" style="display:none">Y-axis capped at VSWR = 20 for readability; hover for exact values.</div>
-      </div>
-      <div class="card chartcard">
-        <div class="ch-hd"><h3>S<sub>11</sub> Phase (°)</h3></div>
-        <div class="cbox"><canvas id="ch-phase"></canvas></div>
-        <div class="cnote">Relative phase at the resonator plane — not the 50 Ω port-plane phase.</div>
-      </div>
-    </div>
-  </div>
+    <div class="foot"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg>Results are obtained using an analytical model. Educational simulator — not for production design.</div>
+</div>
 </div>
 
-<div class="row3">
-  <div class="card chartcard"><div class="ch-hd"><h3>Smith Chart</h3></div>
-    <div class="smith-box" id="smith-box"><canvas id="smith-cvs"></canvas></div>
-    <div class="smith-cap">● Γ at f_res (blue) — Γ(f) locus (purple)<br>referenced to the resonator plane, not the 50 Ω port plane</div></div>
-  <div class="card chartcard"><div class="ch-hd"><h3>Group Delay (ns) <span style="font-weight:400;font-size:12px;color:var(--muted)">(of S<sub>21</sub>)</span></h3></div>
-    <div class="cbox sm"><canvas id="ch-gd"></canvas></div></div>
-  <div class="card chartcard"><div class="ch-hd"><h3>|V(z)| Standing Wave at resonance <span style="font-weight:400;font-size:12px;color:var(--muted)">(n = 1, z measured from Port 1)</span></h3></div>
-    <div class="cbox sm"><canvas id="ch-sw"></canvas></div></div>
-</div>
-
-<div class="card sumcard">
-  <div class="sum-hd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h4"/></svg>Results Summary</div>
-  <div class="sum-grid">
-    <div class="tile"><div class="tl" title="Ideal ring resonance, ignores the coupling gaps">f<sub>1</sub> (ideal)</div><div class="tv c-gold" id="s-f0">—</div><div class="tu">GHz</div></div>
-    <div class="tile"><div class="tl" title="Resonance including the gap loading (analytical model)">f<sub>res</sub> (coupled)</div><div class="tv c-gold" id="s-fres">—</div><div class="tu">GHz</div></div>
-    <div class="tile"><div class="tl">Q<sub>u</sub></div><div class="tv c-green" id="s-qu">—</div><div class="tu"></div></div>
-    <div class="tile"><div class="tl">Q<sub>ext</sub> (gap)</div><div class="tv c-teal" id="s-qe">—</div><div class="tu"></div></div>
-    <div class="tile"><div class="tl">Q<sub>L</sub></div><div class="tv c-teal" id="s-ql">—</div><div class="tu"></div></div>
-    <div class="tile"><div class="tl">BW −3dB</div><div class="tv c-blue" id="s-bw">—</div><div class="tu">MHz</div></div>
-    <div class="tile"><div class="tl" title="Insertion loss = −|S21| in dB at f_res (positive)">Insertion loss</div><div class="tv c-red" id="s-il">—</div><div class="tu">dB</div></div>
-    <div class="tile"><div class="tl">C<sub>gap</sub></div><div class="tv c-purple" id="s-cg">—</div><div class="tu">fF</div></div>
-    <div class="tile"><div class="tl">L<sub>eq</sub></div><div class="tv c-purple" id="s-leq">—</div><div class="tu">nH</div></div>
-    <div class="tile"><div class="tl">C<sub>eq</sub></div><div class="tv c-purple" id="s-ceq">—</div><div class="tu">pF</div></div>
-    <div class="tile"><div class="tl">R<sub>p</sub> (parallel)</div><div class="tv c-purple" id="s-req">—</div><div class="tu">kΩ</div></div>
-    <div class="tile"><div class="tl">Circumference</div><div class="tv c-green" id="s-circ">—</div><div class="tu">mm</div></div>
-  </div>
-</div>
-
-<div class="insight"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/></svg><div id="insight-text"></div></div>
-<div class="foot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>Results are obtained using an analytical model. Educational simulator — not for production design.</div>
 </section>
 
 <section class="page" id="tab-why50"><div class="cpg" id="why50-body"></div></section>
@@ -2209,5 +2435,263 @@ window.addEventListener('resize', function(){
 });
 
 </script>
-</body>
+<script id="mw-ui-controller">/* UI adapter only. Original scientific functions and simulation pipeline are
+   retained above this script; the adapter uses existing validated geometry. */
+(function(){
+ 'use strict';
+ const nativeSwitchTab=switchTab, nativeSwitchSim=switchSim, nativeUpdate=update,
+       nativeDrawGeo=drawRingGeo, nativeSmith=drawSmith;
+ let selected='sparams', view='3d', yaw=-0.62, zoom=1, dragging=null, smithSnapshot=null;
+ const get=id=>document.getElementById(id);
+ const qa=sel=>Array.from(document.querySelectorAll(sel));
+ const canvas=get('res-geo-cvs'), mount=get('geo-mount');
+ const nativeStatus=setStatus, nativeRunIcon=setRunIcon;
+ Object.keys(PH_MSG).forEach(k=>PH_MSG[k]=PH_MSG[k].replaceAll('Run S-Parameters','Run Simulation'));
+ setStatus=function(state,message){
+   nativeStatus(state,typeof message==='string'?message.replaceAll('Run S-Parameters','Run Simulation'):message);
+   if(state==='notrun') get('run-state').textContent='Ready to run';
+   const badge=get('mw-results-badge');
+   badge.classList.toggle('complete',state==='live');
+   badge.classList.toggle('pending',state==='pending'||state==='invalid');
+   badge.textContent=state==='live'?'Results current':state==='pending'?'Run again':state==='running'?'Running…':state==='invalid'?'Check inputs':'No results yet';
+ };
+ setRunIcon=function(busy){nativeRunIcon(busy);if(!busy)get('run-label').textContent='Run Simulation';};
+
+ function resizeVisible(){
+   if(curTab!=='design') return;
+   Object.keys(CHARTS).forEach(id=>{
+     const cv=get(id);
+     if(cv && cv.getBoundingClientRect().width>0 && cv.getBoundingClientRect().height>0){
+       try{CHARTS[id].resize();}catch(e){}
+     }
+   });
+   if(selected==='smith' && lastRun && smithSnapshot) nativeSmith.apply(null,smithSnapshot);
+ }
+ drawSmith=function(re,im,mk){
+   smithSnapshot=[re.slice(),im.slice(),mk?{re:mk.re,im:mk.im}:null];
+   if(selected==='smith') nativeSmith.apply(null,smithSnapshot);
+ };
+ window.mwShowResult=function(which){
+   if(!get('mw-result-'+which)) return;
+   selected=which;
+   qa('.mw-result-view').forEach(el=>el.hidden=el.id!=='mw-result-'+which);
+   qa('.mw-result-tabs button').forEach(el=>{
+     const active=el.dataset.result===which;
+     el.setAttribute('aria-selected',String(active));
+     el.classList.toggle('on',active);
+   });
+   nativeSwitchSim(which==='field'||which==='equiv'?which:'geo');
+   if(simTab!=='geo') drawRingGeo(currentP()||{});
+   requestAnimationFrame(resizeVisible);
+ };
+ switchTab=function(tab){
+   nativeSwitchTab(tab);
+   const isConcept=tab==='concept'||tab==='formula';
+   get('tabbar').classList.toggle('hide',!isConcept);
+   get('st-concept').classList.toggle('on',isConcept);
+   get('mw-concept-overview').classList.toggle('on',tab==='concept');
+   ['concept','why50','design'].forEach(t=>{
+     const button=get('st-'+t);
+     if(t==='concept'?isConcept:t===tab)button.setAttribute('aria-current','page');
+     else button.removeAttribute('aria-current');
+   });
+   const main=document.querySelector('main');if(main)main.scrollTop=0;
+   if(tab==='design') requestAnimationFrame(resizeVisible);
+ };
+ // Preserve the original drawing/validation logic, adding only view refresh when
+ // the analysis panel is showing a different tab.
+ update=function(){
+   nativeUpdate();
+   if(curTab==='design' && simTab!=='geo') drawRingGeo(currentP()||{});
+ };
+ function text(c,t,x,y,options={}){
+   c.font=(options.bold?'600 ':'400 ')+(options.size||11)+'px Inter, "Segoe UI", Arial, sans-serif';
+   c.textAlign=options.align||'center';c.fillStyle=options.col||'#40566e';
+   c.fillText(t,x,y);
+ }
+ function poly(c,ps,fill,stroke){
+   if(!ps.length)return;c.beginPath();ps.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath();
+   c.fillStyle=fill;c.fill();if(stroke){c.lineWidth=1;c.strokeStyle=stroke;c.stroke();}
+ }
+ function start(){
+   const W=mount.clientWidth||700,H=mount.clientHeight||350,dpr=window.devicePixelRatio||1;
+   canvas.width=Math.max(1,Math.round(W*dpr));canvas.height=Math.max(1,Math.round(H*dpr));
+   canvas.style.width=W+'px';canvas.style.height=H+'px';
+   const c=canvas.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);
+   return {c,W,H};
+ }
+ function valid(p){return p&&[p.R,p.W,p.Wf,p.h,p.g,p.Lf].every(Number.isFinite)&&p.R>p.W/2&&p.h>0&&p.W>0&&p.g>0&&p.Wf>0&&p.Lf>=0;}
+ function dimLabel(c,t,x,y,W,H,opts={}){
+   c.save();c.font=(opts.bold===false?'400':'650')+' '+(opts.size||12)+'px Inter,"Segoe UI",Arial,sans-serif';
+   const tw=c.measureText(t).width, pad=4;
+   x=Math.max(tw/2+pad+3,Math.min(W-tw/2-pad-3,x));y=Math.max(12,Math.min(H-8,y));
+   c.fillStyle='rgba(245,248,252,.95)';c.fillRect(x-tw/2-pad,y-11,tw+pad*2,16);
+   c.fillStyle=opts.color||'#2458c4';c.textAlign='center';c.fillText(t,x,y);c.restore();
+ }
+ function line(c,a,b,color='#2458c4',width=1.3,dash=[]){
+   c.save();c.strokeStyle=color;c.lineWidth=width;c.setLineDash(dash);
+   c.beginPath();c.moveTo(...a);c.lineTo(...b);c.stroke();c.restore();
+ }
+ function arrow(c,tip,ux,uy,size=6){
+   poly(c,[tip,[tip[0]+ux*size-uy*size*.42,tip[1]+uy*size+ux*size*.42],[tip[0]+ux*size+uy*size*.42,tip[1]+uy*size-ux*size*.42]],'#2458c4');
+ }
+ function dim(c,a,b,t,W,H,ox=0,oy=-9){
+   const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy);
+   if(L<.01)return;
+   const ux=dx/L,uy=dy/L,short=L<16;
+   const A=short?[a[0]-ux*8,a[1]-uy*8]:a,B=short?[b[0]+ux*8,b[1]+uy*8]:b;
+   line(c,A,B);arrow(c,a,short?-ux:ux,short?-uy:uy);arrow(c,b,short?ux:-ux,short?uy:-uy);
+   dimLabel(c,t,(a[0]+b[0])/2+ox,(a[1]+b[1])/2+oy,W,H);
+ }
+ function marker(c,p,t,W,H,dx,dy){
+   const end=[Math.max(28,Math.min(W-28,p[0]+dx)),Math.max(18,Math.min(H-12,p[1]+dy))];
+   line(c,p,end);c.save();c.beginPath();c.arc(p[0],p[1],4,0,Math.PI*2);c.fillStyle='#f5f8fc';c.fill();c.strokeStyle='#2458c4';c.lineWidth=1.5;c.stroke();c.restore();
+   dimLabel(c,t,end[0],end[1]+(dy<0?-4:8),W,H,{bold:true});
+ }
+ function geoData(p){
+   const ro=p.R+p.W/2,ri=p.R-p.W/2;
+   // Render-only display gap: visually separate coupled copper even for a very
+   // small true gap. All dimension labels use the original input, not this scale.
+   const vg=Math.max(p.g,ro*.085),end=ro+vg+p.Lf;
+   return {ro,ri,vg,end,X:Math.max(ro,p.Wf/2)+Math.max(3,ro*.28),Y:end+Math.max(3,ro*.18)};
+ }
+ function gapPolygon(c,pts){
+   poly(c,pts,'rgba(239,111,102,.14)');
+   for(let i=0;i<pts.length;i++)line(c,pts[i],pts[(i+1)%pts.length],'#c6574b',1,[3,2]);
+ }
+ function top(p){
+   const {c,W,H}=start();
+   if(!valid(p)){drawGeoPlaceholder(c,W,H);return;}
+   const {ro,ri,vg,end,X,Y}=geoData(p);
+   const s=Math.min((W-50)/(2*X),(H-50)/(2*Y));
+   const P=(x,y)=>[W/2+x*s,H/2+y*s];
+   const C=P(0,0),rad=ro*s;
+   poly(c,[P(-X,-Y),P(X,-Y),P(X,Y),P(-X,Y)],'#cde8e6','#619fa4');
+   c.beginPath();c.arc(...C,rad,0,2*Math.PI);c.arc(...C,ri*s,0,2*Math.PI,true);c.closePath();c.fillStyle='#d9a04b';c.fill('evenodd');c.strokeStyle='#94692e';c.stroke();
+   const half=p.Wf/2,gw=Math.min(p.W,p.Wf)/2;
+   [[-end,-ro-vg],[ro+vg,end]].forEach(([a,b])=>{if(b>a)poly(c,[P(-half,a),P(half,a),P(half,b),P(-half,b)],'#d9a04b','#94692e')});
+   [[-ro-vg,-ro],[ro,ro+vg]].forEach(([a,b])=>gapPolygon(c,[P(-gw,a),P(gw,a),P(gw,b),P(-gw,b)]));
+   dim(c,C,P(p.R*.79,-p.R*.61),'R',W,H,0,-9);
+   dim(c,P(-ri,0),P(-ro,0),'W',W,H,-12,-16);
+   const A=P(half+2,-ro),B=P(half+2,-ro-vg);
+   line(c,P(half,-ro),A,'#819ac7',1,[3,3]);line(c,P(half,-ro-vg),B,'#819ac7',1,[3,3]);
+   dim(c,A,B,'g',W,H,19,4);
+   marker(c,P(0,-end),'P1',W,H,-36,-8);marker(c,P(0,end),'P2',W,H,36,8);
+   geoAria(p);
+ }
+ function cross(p){
+   const {c,W,H}=start();
+   if(!valid(p)){drawGeoPlaceholder(c,W,H);canvas.setAttribute('aria-label','Geometry unavailable: correct the highlighted design parameters.');return;}
+   const {ro,ri,vg,end,Y}=geoData(p);
+   const sc=Math.max(.1,(W-90)/(2*Y)),X=x=>W/2+x*sc;
+   const y0=H*.39, sh=Math.max(30,Math.min(H*.29,p.h*sc)), copper=5, ground=5;
+   poly(c,[[X(-Y),y0],[X(Y),y0],[X(Y),y0+sh],[X(-Y),y0+sh]],'#cde8e6','#619fa4');
+   c.fillStyle='#aa8454';c.fillRect(X(-Y),y0+sh,X(Y)-X(-Y),ground);
+   [[-end,-ro-vg],[-ro,-ri],[ri,ro],[ro+vg,end]].forEach(([a,b])=>{
+     if(b>a)poly(c,[[X(a),y0-copper],[X(b),y0-copper],[X(b),y0],[X(a),y0]],'#d9a04b','#94692e');
+   });
+   [[-ro-vg,-ro],[ro,ro+vg]].forEach(([a,b])=>gapPolygon(c,[[X(a),y0-copper],[X(b),y0-copper],[X(b),y0],[X(a),y0]]));
+   dim(c,[X(ri),y0-23],[X(ro),y0-23],'W',W,H,0,-10);
+   dim(c,[X(-ro-vg),y0-23],[X(-ro),y0-23],'g',W,H,0,-10);
+   line(c,[X(Y),y0],[X(Y)+15,y0],'#819ac7');line(c,[X(Y),y0+sh],[X(Y)+15,y0+sh],'#819ac7');
+   dim(c,[X(Y)+15,y0],[X(Y)+15,y0+sh],'h',W,H,14,4);
+   text(c,'Dielectric substrate',W/2,y0+sh/2+4,{bold:true});
+   text(c,'Ground plane',W/2,y0+sh+ground+21,{bold:true});
+   if(p.Lf>0){marker(c,[X(-end),y0-copper/2],'P1',W,H,0,-43);marker(c,[X(end),y0-copper/2],'P2',W,H,0,-43);}
+   canvas.setAttribute('aria-label','Illustrative cross-section along both feed lines: ring copper, two coupling gaps, dielectric height '+p.h+' mm and bottom ground.');
+ }
+ function three(p){
+   const {c,W,H}=start();
+   if(!valid(p)){drawGeoPlaceholder(c,W,H);canvas.setAttribute('aria-label','Geometry unavailable: correct the highlighted design parameters.');return;}
+   const {ro,ri,vg,end,X,Y}=geoData(p);
+   const h=Math.max(Math.max(X,Y)*.055,Math.min(p.h,Math.max(X,Y)*.24));
+   const ca=Math.cos(yaw),sa=Math.sin(yaw);
+   const fit=Math.min((W-66)/(2*(Math.abs(ca)*X+Math.abs(sa)*Y)),(H-82)/(2*.56*(Math.abs(sa)*X+Math.abs(ca)*Y)+h*.82));
+   const s=Math.max(.1,fit*zoom/1.24);
+   const P=(x,y,z=0)=>[W/2+s*(x*ca-y*sa),H*.49+s*(.56*(x*sa+y*ca)-.82*z)];
+   const face=(ps,fill,stroke)=>poly(c,ps.map(q=>P(...q)),fill,stroke);
+   const corners=[[-X,-Y],[X,-Y],[X,Y],[-X,Y]];
+   const gt=Math.max(h*.12,.08);
+   const sides=corners.map((a,i)=>[a,corners[(i+1)%4]]).sort((a,b)=>(a[0][0]+a[1][0]-b[0][0]-b[1][0])*sa+(a[0][1]+a[1][1]-b[0][1]-b[1][1])*ca);
+   sides.forEach(([a,b])=>{
+     face([[...a,-h-gt],[...b,-h-gt],[...b,-h],[...a,-h]],'#aa8454','#805d39');
+     face([[...a,-h],[...b,-h],[...b,0],[...a,0]],'#a6d4d3','#619fa4');
+   });
+   face(corners.map(([x,y])=>[x,y,0]),'#d2edeb','#619fa4');
+   c.beginPath();
+   for(const [rad,dir] of [[ro,1],[ri,-1]]){
+     for(let i=0;i<=120;i++){const a=dir*2*Math.PI*i/120,pt=P(rad*Math.cos(a),rad*Math.sin(a),.04);i?c.lineTo(...pt):c.moveTo(...pt);}
+     c.closePath();
+   }
+   c.fillStyle='#d9a04b';c.fill('evenodd');c.strokeStyle='#94692e';c.lineWidth=1.1;c.stroke();
+   const half=p.Wf/2,gw=Math.min(p.W,p.Wf)/2;
+   for(const [a,b] of [[-end,-ro-vg],[ro+vg,end]]){
+     if(b>a)face([[-half,a,.04],[half,a,.04],[half,b,.04],[-half,b,.04]],'#d9a04b','#94692e');
+   }
+   [[-ro-vg,-ro],[ro,ro+vg]].forEach(([a,b])=>gapPolygon(c,[P(-gw,a,.02),P(gw,a,.02),P(gw,b,.02),P(-gw,b,.02)]));
+   // Engineering annotations: true radius (centre-line), width, coupling gap,
+   // substrate height and port positions are independent of display exaggeration.
+   dim(c,P(0,0,.08),P(p.R*.79,-p.R*.61,.08),'R',W,H,0,-10);
+   dim(c,P(-ri,0,.08),P(-ro,0,.08),'W',W,H,-8,-15);
+   const A=P(half+2,-ro,.08),B=P(half+2,-ro-vg,.08);
+   line(c,P(half,-ro,.08),A,'#819ac7',1,[3,3]);line(c,P(half,-ro-vg,.08),B,'#819ac7',1,[3,3]);
+   dim(c,A,B,'g',W,H,18,-7);
+   // Height line on the rightmost projected substrate corner.
+   const corner=corners.reduce((a,b)=>P(b[0],b[1])[0]>P(a[0],a[1])[0]?b:a);
+   const h1=P(...corner,0),h2=P(...corner,-h),ha=[h1[0]+13,h1[1]],hb=[h2[0]+13,h2[1]];
+   line(c,h1,ha,'#819ac7',1,[3,3]);line(c,h2,hb,'#819ac7',1,[3,3]);dim(c,ha,hb,'h',W,H,13,3);
+   const p1=P(0,-end,.04),p2=P(0,end,.04);
+   marker(c,p1,'P1',W,H,p1[0]<W/2?-28:28,-18);marker(c,p2,'P2',W,H,p2[0]<W/2?-28:28,18);
+   canvas.setAttribute('aria-label','Rotatable illustrative 3D ring resonator; ring radius '+p.R+' mm, width '+p.W+' mm, coupling gap '+p.g+' mm, substrate height '+p.h+' mm.');
+ }
+ drawRingGeo=function(p){
+   const cap=get('mw-geocap');
+   cap.textContent=valid(p)?'R = '+p.R+' mm   ·   W = '+p.W+' mm   ·   g = '+p.g+' mm   ·   h = '+p.h+' mm   ·   Wf = '+p.Wf+' mm   ·   Lf = '+p.Lf+' mm':'Geometry unavailable — correct highlighted inputs.';
+   if(view==='cross')cross(p);
+   else if(view==='3d')three(p);
+   else top(p);
+ };
+ // Existing update calls geoAria after the drawing; retain original top-view
+ // description, while using the relevant description in the additional views.
+ const nativeGeoAria=geoAria;
+ geoAria=function(p){
+   if(view==='top')nativeGeoAria(p);
+ };
+ function refreshView(){
+   qa('[data-mw-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mwView===view)));
+   get('mw-reset-camera').hidden=view!=='3d';
+   get('mw-camera-tools').hidden=view!=='3d';
+   get('mw-zoom-out').disabled=zoom<=.75;
+   get('mw-zoom-in').disabled=zoom>=1.25;
+   get('mw-ground-key').hidden=view==='top';
+   mount.classList.toggle('is-3d',view==='3d');
+   mount.tabIndex=view==='3d'?0:-1;
+   mount.setAttribute('aria-label',view==='3d'?'Rotate 3D view by dragging or using left and right arrow keys':'Geometry preview');
+   get('mw-view-label').textContent=({top:'Top View',cross:'Cross-section', '3d':'3D View'})[view]+' · Live parameter update';
+   get('mw-camera-note').textContent=view==='cross'?'Section through both feed lines · schematic; gaps and thickness exaggerated.':'Illustrative schematic · coupling gaps and thickness exaggerated for clarity.';
+   drawRingGeo(currentP()||{});
+ }
+ qa('[data-mw-view]').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.mwView;refreshView();}));
+ get('mw-reset-camera').addEventListener('click',()=>{yaw=-.62;zoom=1;refreshView();});
+ get('mw-zoom-out').addEventListener('click',()=>{zoom=Math.max(.75,zoom-.125);refreshView();});
+ get('mw-zoom-in').addEventListener('click',()=>{zoom=Math.min(1.25,zoom+.125);refreshView();});
+ mount.addEventListener('pointerdown',e=>{if(view!=='3d'||e.button!==0)return;dragging={id:e.pointerId,x:e.clientX};mount.setPointerCapture(e.pointerId);});
+ mount.addEventListener('pointermove',e=>{if(!dragging||dragging.id!==e.pointerId)return;yaw+=(e.clientX-dragging.x)*.012;dragging.x=e.clientX;drawRingGeo(currentP()||{});});
+ ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>mount.addEventListener(ev,()=>{dragging=null;}));
+ mount.addEventListener('keydown',e=>{if(view!=='3d'||!['ArrowLeft','ArrowRight','Home'].includes(e.key))return;e.preventDefault();if(e.key==='Home'){yaw=-.62;zoom=1;refreshView();}else{yaw+=e.key==='ArrowLeft'?-.18:.18;drawRingGeo(currentP()||{});}});
+ if(window.ResizeObserver){
+   new ResizeObserver(()=>{if(curTab==='design'&&mount.clientWidth)drawRingGeo(currentP()||{});}).observe(mount);
+   new ResizeObserver(()=>{if(curTab==='design'&&selected==='smith'&&lastRun&&smithSnapshot)nativeSmith.apply(null,smithSnapshot);}).observe(get('smith-box'));
+ }
+ // Existing stepper arithmetic, min/max handling, events and hold-to-repeat
+ // are untouched. Add keyboard activation to the controls after native init.
+ window.addEventListener('load',()=>{
+   qa('.stepper button').forEach((btn)=>{
+     btn.tabIndex=0;
+     btn.addEventListener('click',e=>{if(e.detail===0&&!btn.disabled){const input=btn.parentElement.parentElement.querySelector('input');stepInput(input,btn===btn.parentElement.firstElementChild?1:-1);}});
+   });
+   switchTab('design');mwShowResult('sparams');refreshView();
+ });
+})();
+</script></body>
 </html>
