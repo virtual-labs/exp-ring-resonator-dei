@@ -107,10 +107,16 @@ The gap formula originally describes two **collinear microstrip strips**. Here i
 
 The loading of the two gaps shifts the coupled resonance away from the ideal value. The simulator finds the coupled angular frequency $\omega_{\mathrm{res}}$ iteratively from
 
+
 $$
 \omega_{\mathrm{res}}^2 L_{\mathrm{eq}}
-\left(C_{\mathrm{eq}}+\frac{2\,\operatorname{Im}[Y_{\mathrm{port}}(\omega_{\mathrm{res}})]}{\omega_{\mathrm{res}}}\right)=1,
+\left(
+C_{\mathrm{eq}}+
+\frac{2\,\mathrm{Im}\left[Y_{\mathrm{port}}(\omega_{\mathrm{res}})\right]}
+{\omega_{\mathrm{res}}}
+\right)=1
 $$
+
 
 where $Y_{\mathrm{port}}$ is the admittance seen at a ring tap through one coupling network and the terminated feed line. With capacitive loading, $f_{\mathrm{res}}=\omega_{\mathrm{res}}/(2\pi)$ is below the ideal $f_1$ for the standard design. The exact frequency shift depends on the estimated gap capacitance and the rest of the port network.
 
