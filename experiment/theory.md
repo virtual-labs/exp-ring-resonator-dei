@@ -143,10 +143,13 @@ The dielectric attenuation formula treats the substrate approximately as homogen
 
 The **external quality factor** $Q_{\mathrm{ext}}$ represents energy leaving through **one** of the two identical feed ports. In the implemented circuit model,
 
+
 $$
-Q_{\mathrm{ext}}=\frac{\omega_{\mathrm{res}}C_{\mathrm{eq}}}
-{\operatorname{Re}[Y_{\mathrm{port}}(\omega_{\mathrm{res}})]}.
+Q_{\mathrm{ext}}=
+\frac{\omega_{\mathrm{res}}C_{\mathrm{eq}}}
+{\mathrm{Re}\left[Y_{\mathrm{port}}(\omega_{\mathrm{res}})\right]}
 $$
+
 
 The **loaded quality factor** $Q_L$ includes internal loss and coupling through both ports:
 
